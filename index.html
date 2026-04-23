@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <title>Masrvi — Connexion</title>
+    <meta name="description" content="Masrvi By BMCI — Connexion et vérification." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&family=Inter:wght@400;500;600;700&family=Tajawal:wght@700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- Page Connexion -->
+      <div id="view-login" class="page">
+        <div class="top-bar">
+          <button type="button" id="btn-back-login" class="btn-back" aria-label="Retour">
+            <span class="btn-back__chev" aria-hidden="true">›</span>
+            <span>retour</span>
+          </button>
+        </div>
+        <div class="page__inner">
+          <header class="brand">
+            <div class="brand__ar">مصرفي</div>
+            <div class="brand__en">Masrvi</div>
+            <div class="brand__sub">By BMCI</div>
+          </header>
+          <h1 class="title">Connexion</h1>
+          <form id="form-login" class="form" novalidate>
+            <div class="field">
+              <label class="label" for="input-phone">Numéro de téléphone</label>
+              <div class="row">
+                <div id="country-code" class="input-cc" aria-hidden="true">222</div>
+                <input
+                  id="input-phone"
+                  class="input"
+                  type="tel"
+                  inputmode="numeric"
+                  autocomplete="tel-national"
+                  maxlength="9"
+                  placeholder="6XXXXXXXX"
+                />
+              </div>
+            </div>
+            <div class="field field--tight">
+              <label class="label" for="input-secret">Code secret (4 chiffres)</label>
+              <div class="input-wrap" id="secret-wrap">
+                <input
+                  id="input-secret"
+                  class="input input--secret"
+                  type="tel"
+                  inputmode="numeric"
+                  maxlength="4"
+                  placeholder="••••"
+                  aria-label="Code secret"
+                />
+              </div>
+            </div>
+            <div class="link-row">
+              <button type="button" id="btn-no-access" class="link">Je n'ai plus accès à mon numéro</button>
+            </div>
+            <div id="login-error" class="msg-error hidden" role="alert"></div>
+            <button type="submit" id="btn-login" class="btn-primary" disabled>Me connecter</button>
+            <div class="spacer"></div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Page OTP -->
+      <div id="view-otp" class="page hidden">
+        <div class="top-bar">
+          <button type="button" id="btn-back-otp" class="btn-back" aria-label="Retour">
+            <span class="btn-back__chev" aria-hidden="true">›</span>
+            <span>retour</span>
+          </button>
+        </div>
+        <div class="page__inner">
+          <header class="brand">
+            <div class="brand__ar">مصرفي</div>
+            <div class="brand__en">Masrvi</div>
+            <div class="brand__sub">By BMCI</div>
+          </header>
+          <h1 class="title title--otp">Vérification</h1>
+          <p id="otp-hint" class="lead">Veuillez saisir le code à 6 chiffres envoyé</p>
+
+          <div id="otp-success" class="success hidden">
+            <div class="success__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+            <p class="success__text">Code validé avec succès</p>
+            <button type="button" id="btn-success-home" class="link">Retour à l'accueil</button>
+          </div>
+
+          <form id="form-otp" class="form" novalidate>
+            <div class="otp-row" id="otp-inputs" role="group" aria-label="Code à 6 chiffres"></div>
+            <div class="link-center">
+              <button type="button" id="btn-resend" class="link">Renvoyer le code</button>
+            </div>
+            <div id="otp-error" class="msg-error hidden" role="alert"></div>
+            <button type="submit" id="btn-otp-submit" class="btn-primary" disabled>Valider</button>
+            <div class="spacer"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
